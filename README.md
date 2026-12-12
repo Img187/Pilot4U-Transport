@@ -2,6 +2,8 @@
 
 Website voor zakelijk wegtransport, spoedtransport en ADR-vervoer vanuit Rotterdam.
 
+[Bekijk de live website](https://img187.github.io/Pilot4U-Transport/)
+
 ![Voorbeeld van de homepage](docs/home.png)
 
 ## Website bekijken
