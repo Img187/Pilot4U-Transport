@@ -118,7 +118,7 @@ form.onsubmit=async e=>{
   if(run!==rev)return;
   const missing=matches.findIndex(a=>!a.length);
   if(missing!==-1){
-   notify((missing?'Losadres':'Laadadres')+' niet gevonden. Probeer straat, huisnummer en plaats.',true);
+   notify((missing?'Losadres':'Laadadres')+' niet gevonden. Vul de straat, het huisnummer en de plaats in.',true);
    fields[missing].input.focus();maps(...queries);return;
   }
   for(const [i,arr] of matches.entries()){
@@ -130,7 +130,7 @@ form.onsubmit=async e=>{
   }
   const points=matches.map(arr=>arr[0]);
   const coords=points.map(p=>p.coords.join(','));
-  if(coords[0]===coords[1]){notify('Beide adressen verwijzen naar dezelfde plek. Vul verschillende adressen in.',true);return}
+  if(coords[0]===coords[1]){notify('Het laadadres en het losadres zijn gelijk. Kies twee verschillende adressen.',true);return}
   fields.forEach((f,i)=>{f.selected=points[i];f.input.value=points[i].label});
   locating=false;notify('Route berekenen…');
   if(nextRoute>Date.now())await new Promise(resolve=>setTimeout(resolve,nextRoute-Date.now()));
@@ -140,13 +140,20 @@ form.onsubmit=async e=>{
   if(run!==rev)return;
   const route=data.routes?.[0];
   if(!route||!route.distance||!Number.isFinite(route.duration)||data.waypoints?.some(w=>w.distance>1500)){
-   notify('Geen passende autoroute gevonden. Controleer de adressen of probeer een plaats in de buurt.',true);maps(...queries);return;
+   notify('We kunnen geen route vinden. Controleer de adressen of vul alleen de plaatsnamen in.',true);maps(...queries);return;
   }
   const dist=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1}).format(Math.max(.1,route.distance/1000))+' km';
   const time=duration(route.duration).trim();
   byId('distance').textContent=dist;byId('time').textContent=time;
   const [a,b]=points.map(p=>p.label);
-  const body=['Goedendag,','','Graag ontvang ik een offerte voor het volgende transport.','','Laadadres: '+a,'Losadres: '+b,'Route-indicatie '+dist+' in '+time,'','Bedrijfsnaam: ','Laaddatum en tijd: ','Gewenste leverdatum en tijd: ','Goederen, gewicht en afmetingen: ','Frequentie en eventuele extra adressen: ','','Met vriendelijke groet,',''].join('\r\n');
+  const body=[
+   'Goedendag,','',
+   'Graag ontvang ik een offerte voor het vervoer van mijn zending.','',
+   'Laadadres: '+a,'Losadres: '+b,'Geschatte afstand en rijtijd: '+dist+' in '+time,'',
+   'Bedrijfsnaam: ','Gewenste ophaaldatum en tijd: ','Gewenste leverdatum en tijd: ',
+   'Omschrijving en aantal stuks: ','Afmetingen en gewicht per stuk: ','Laadklep nodig: ',
+   'Eventuele vaste leverdagen en extra adressen: ','','Met vriendelijke groet,',''
+  ].join('\r\n');
   byId('quote').href='mailto:planning@pilot4u-transport.com?subject=Offerteaanvraag%20transport&body='+encodeURIComponent(body);
   byId('result').hidden=false;
   notify('A · '+a+' → B · '+b);
@@ -155,7 +162,7 @@ form.onsubmit=async e=>{
   if(innerWidth<820)message.scrollIntoView({block:'start'});
  }catch{
   if(run!==rev)return;
-  notify(locating?'De adreszoeker is tijdelijk niet bereikbaar. Probeer het opnieuw of open de route in Google Maps.':'De routeberekening is tijdelijk niet bereikbaar. Probeer het opnieuw of open de route in Google Maps.',true);
+  notify((locating?'We kunnen de adressen nu niet opzoeken.':'We kunnen de route nu niet berekenen.')+' Probeer het opnieuw of open de route in Google Maps.',true);
   maps(...queries);
  }finally{if(run===rev)go.disabled=false}
 };
