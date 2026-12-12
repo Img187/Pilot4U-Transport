@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -64 364 364" width="64" height="64">
+  <title>PILOT4U Transport</title>
+  <rect x="-9" y="-64" width="364" height="364" rx="50" fill="#fff"/>
+  <g fill="#000">
+    <path fill-rule="evenodd" d="M85.2 .3H150q18.3 0 18.3 14v78q0 14-18.3 14h-30.3v33H85.2ZM119.8 26.8v53h9.5v-53Z"/>
+    <path d="M127.5 114.2h40v91.5h9.6v-91.5h40v106q0 15.6-19.4 15.6H147q-19.5 0-19.5-15.6Z"/>
+  </g>
+  <g fill="#d66b29">
+    <path d="M177.7 14.3q0-14 18.7-14H216v79.5h9.4V.3H260v139h-34.6v-33h-29q-18.7 0-18.7-13.2Z"/>
+    <path d="M.4 138.6v-19.1Q.4 104 13.5 104h64v34.6ZM42.5 147.6h77v33.2h-64q-13 0-13-15.8ZM268.4 104h64q13.5 0 13.5 15.5v19.1h-77.5ZM226 147h78v18q0 16.5-13 16.5h-65Z"/>
+  </g>
+</svg>

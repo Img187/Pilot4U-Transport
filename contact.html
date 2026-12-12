@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1c34" />
+    <title>Contact en transportoffertes | PILOT4U Transport</title>
+    <meta
+      name="description"
+      content="Vraag een offerte aan voor zakelijk transport, vaste distributie of ADR-vervoer. Bereken uw route of bel de planning voor een spoedrit."
+    />
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/pilot4u-icon.png" />
+    <link rel="stylesheet" href="stijl.css" />
+    <script defer src="menu.js"></script>
+    <script defer src="route.js"></script>
+  </head>
+  <body>
+    <a href="#inhoud" class="skip">Naar inhoud</a>
+
+    <header>
+      <div class="wrap">
+        <a class="brand" aria-label="PILOT4U Transport home" href="index.html"
+          ><img src="assets/pilot4u-web.png" width="448" height="305" alt="PILOT4U Transport"
+        /></a>
+        <nav id="nav" aria-label="Hoofdnavigatie">
+          <a href="index.html">Home</a><a href="diensten.html">Diensten</a><a href="over-ons.html">Over ons</a
+          ><a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <a class="call" href="tel:+31621391790"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a18 18 0 0 1-7-7l2-2-2-5z"
+            /></svg
+          ><span>06 2139 1790</span></a
+        >
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 5h20M2 12h20M2 19h20" /></svg
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4 20 20M4 20 20 4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="inhoud">
+      <div class="wrap contact">
+        <section>
+          <div class="kicker">Contact</div>
+          <h1>Transport aanvragen<em>.</em></h1>
+          <p>
+            Mail de planning voor een offerte voor uw zending of vaste route. Vermeld de adressen, de gewenste
+            leverdatum, de afmetingen en het gewicht. Bel ons voor spoedtransport.
+          </p>
+          <div class="details">
+            <div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a18 18 0 0 1-7-7l2-2-2-5z"
+                />
+              </svg>
+              <div><small>Bel de planning</small><a href="tel:+31621391790">06 2139 1790</a></div>
+            </div>
+            <div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 5h20v14H2zM2 6l10 7L22 6" />
+              </svg>
+              <div>
+                <small>E-mail</small
+                ><a href="mailto:planning@pilot4u-transport.com">planning@pilot4u-transport.com</a>
+              </div>
+            </div>
+            <div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+              </svg>
+              <div><small>Vestiging</small>Laan op Zuid 771<br />3072 DB Rotterdam</div>
+            </div>
+          </div>
+        </section>
+        <section id="route">
+          <h2>Bereken uw route</h2>
+          <p>Vul de laad- en loslocatie in voor een indicatie van de afstand en de rijtijd.</p>
+          <form id="rit" autocomplete="off">
+            <div class="fields">
+              <div class="field">
+                <label for="adres0">Laadadres</label
+                ><input
+                  id="adres0"
+                  placeholder="Bijv. Rotterdam"
+                  required
+                  minlength="2"
+                  maxlength="160"
+                  spellcheck="false"
+                  role="combobox"
+                  aria-controls="opt0"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                />
+                <ul id="opt0" role="listbox" aria-label="Laadadres" hidden></ul>
+              </div>
+              <div class="field">
+                <label for="adres1">Losadres</label
+                ><input
+                  id="adres1"
+                  placeholder="Bijv. Utrecht"
+                  required
+                  minlength="2"
+                  maxlength="160"
+                  spellcheck="false"
+                  role="combobox"
+                  aria-controls="opt1"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                />
+                <ul id="opt1" role="listbox" aria-label="Losadres" hidden></ul>
+              </div>
+              <button type="button" id="swap" title="Adressen omwisselen" aria-label="Adressen omwisselen">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 20V4L3 8m14-4v16l4-4" />
+                </svg>
+              </button>
+            </div>
+            <button class="btn" type="submit">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h11a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h11m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
+                />
+              </svg>
+              Bereken route
+            </button>
+          </form>
+          <div role="status" id="status"></div>
+          <div id="result" hidden>
+            <div class="stats">
+              <div>Afstand<strong id="distance"></strong></div>
+              <div>Geschatte rijtijd<strong id="time"></strong></div>
+            </div>
+            <div id="map" role="img" aria-label="Route van A naar B"></div>
+            <small
+              >Enkele rit zonder actuele files, stops of laad- en lostijd. De route is een indicatie voor een
+              personenauto.</small
+            >
+            <a id="quote" class="btn" href="mailto:planning@pilot4u-transport.com"
+              >Vraag een offerte per e-mail
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <a id="maps" target="_blank" rel="noopener noreferrer" hidden>Open in Google Maps ↗</a>
+          <small class="note"
+            >Zoeken via Photon, route via OSRM · ©
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a> ·
+            <a href="https://www.openstreetmap.org/fixthemap">Kaart verbeteren</a> ·
+            <a href="#privacy">Privacy</a></small
+          >
+        </section>
+      </div>
+      <section class="wrap faq">
+        <h2>Veelgestelde vragen<em>.</em></h2>
+        <details>
+          <summary>Welke gegevens zijn nodig voor een offerte?</summary>
+          <p>
+            Vermeld uw bedrijfsnaam, de laad- en losadressen, de gewenste tijden en een omschrijving van de
+            goederen. Geef per zending het aantal colli of pallets, de afmetingen en het gewicht door. Laat
+            ook weten of er een laadklep nodig is.
+          </p>
+          <p>
+            Na de routeberekening kunt u een e-mail met het traject openen. Vul de transportgegevens aan en
+            verstuur de aanvraag vanuit uw mailprogramma.
+          </p>
+        </details>
+        <details>
+          <summary>Hoe vraag ik een vaste distributieroute aan?</summary>
+          <p>
+            Mail de afleveradressen, de frequentie en de beschikbare tijdvensters per locatie. Vermeld ook de
+            verwachte volumes en eventuele retourzendingen. De routeplanner op deze pagina berekent alleen een
+            enkel traject.
+          </p>
+        </details>
+        <details>
+          <summary>Kan ik gevaarlijke goederen laten vervoeren?</summary>
+          <p>
+            Wij beoordelen ADR-zendingen vooraf. Stuur de stofnaam, het UN-nummer, de verpakking en de
+            hoeveelheid naar de planning. We laten u weten of we het vervoer kunnen uitvoeren.
+          </p>
+        </details>
+        <details id="privacy">
+          <summary>Privacy en routegegevens</summary>
+          <p>
+            Bij het typen van een plaats of adres stuurt uw browser de zoektekst naar Photon van komoot voor
+            suggesties. Voor de berekening gaan de coördinaten naar de OSRM-server van FOSSGIS. De kaarttegels
+            komen van OpenStreetMap. Deze diensten ontvangen uw IP-adres en kunnen verzoeken loggen. U kunt
+            ook alleen plaatsnamen gebruiken. Vermeld geen namen, medische gegevens of andere gevoelige
+            informatie in de adresvelden.
+          </p>
+          <p>
+            De routeplanner slaat uw route niet op en stuurt deze niet naar PILOT4U. Als u Google Maps opent,
+            deelt u de route met Google. Bij een aanvraag gebruiken wij uw contact- en ritgegevens om die te
+            behandelen. Vragen over uw gegevens? Mail
+            <a href="mailto:planning@pilot4u-transport.com">planning@pilot4u-transport.com</a>.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>Navigatie</strong><a href="index.html">Home</a><a href="diensten.html">Diensten</a
+          ><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <strong>Planning</strong><a href="tel:+31621391790">06 2139 1790</a
+          ><a href="mailto:planning@pilot4u-transport.com">planning@<wbr />pilot4u-transport.com</a
+          ><a href="contact.html#route">Route berekenen</a>
+        </div>
+        <div><strong>Vestiging</strong>Laan op Zuid 771<br />3072 DB Rotterdam<br />KvK 55621139</div>
+      </div>
+      <div class="wrap foot">
+        © PILOT4U Transport <a href="contact.html#privacy">Privacy en routegegevens</a>
+      </div>
+    </footer>
+  </body>
+</html>
